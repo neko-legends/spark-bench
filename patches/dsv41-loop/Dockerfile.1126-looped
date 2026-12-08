@@ -1,0 +1,6 @@
+FROM spark-ds41f:1126
+COPY loop_support.py apply_vllm_loop_patch.py /tmp/dsv41-loop-overlay/
+RUN python3 /tmp/dsv41-loop-overlay/apply_vllm_loop_patch.py /opt/spark-ds41f/candidate/vllm/vllm \
+ && python3 /tmp/dsv41-loop-overlay/apply_vllm_loop_patch.py /opt/spark-ds41f/candidate/vllm/vllm --check \
+ && rm -rf /tmp/dsv41-loop-overlay
+LABEL local.spark-ds41f.loop_patch="DSV41_VLLM_LOOP_PATCH_V1"

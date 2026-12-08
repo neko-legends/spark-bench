@@ -1,0 +1,47 @@
+{
+ "label": "arm2-1126-t3-loopcd-fixed",
+ "url": "http://forge:8000",
+ "model": "deepseek-v4.1-flash",
+ "date": "2026-12-08T07:04:20-0800",
+ "rows": [
+  {
+   "target": 32768,
+   "rep": 0,
+   "prompt_tokens": 33066,
+   "cached_tokens": 0,
+   "wall_s": 3.543,
+   "server_ttft_s": null,
+   "server_prefill_s": null,
+   "prompt_tok_s_wall": 9331.8,
+   "prompt_tok_s_server": null,
+   "reply": "v",
+   "tensorfold": {}
+  },
+  {
+   "target": 131072,
+   "rep": 0,
+   "prompt_tokens": 131824,
+   "cached_tokens": 0,
+   "wall_s": 13.084,
+   "server_ttft_s": null,
+   "server_prefill_s": null,
+   "prompt_tok_s_wall": 10074.8,
+   "prompt_tok_s_server": null,
+   "reply": "river",
+   "tensorfold": {}
+  },
+  {
+   "target": 262144,
+   "rep": 0,
+   "prompt_tokens": 263094,
+   "cached_tokens": 0,
+   "wall_s": 26.208,
+   "server_ttft_s": null,
+   "server_prefill_s": null,
+   "prompt_tok_s_wall": 10038.8,
+   "prompt_tok_s_server": null,
+   "reply": "t",
+   "tensorfold": {}
+  }
+ ]
+}

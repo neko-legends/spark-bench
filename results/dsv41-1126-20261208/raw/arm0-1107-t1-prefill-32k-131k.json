@@ -1,0 +1,34 @@
+{
+ "label": "baseline-1107-bitmask-fix",
+ "url": "http://forge:8000",
+ "model": "deepseek-v4.1-flash",
+ "date": "2026-12-08T02:32:48-0800",
+ "rows": [
+  {
+   "target": 32768,
+   "rep": 0,
+   "prompt_tokens": 33067,
+   "cached_tokens": 0,
+   "wall_s": 3.743,
+   "server_ttft_s": null,
+   "server_prefill_s": null,
+   "prompt_tok_s_wall": 8833.4,
+   "prompt_tok_s_server": null,
+   "reply": "v",
+   "tensorfold": {}
+  },
+  {
+   "target": 131072,
+   "rep": 0,
+   "prompt_tokens": 131785,
+   "cached_tokens": 0,
+   "wall_s": 15.057,
+   "server_ttft_s": null,
+   "server_prefill_s": null,
+   "prompt_tok_s_wall": 8752.2,
+   "prompt_tok_s_server": null,
+   "reply": "n",
+   "tensorfold": {}
+  }
+ ]
+}
