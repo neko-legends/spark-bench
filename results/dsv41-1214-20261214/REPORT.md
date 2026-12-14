@@ -75,8 +75,36 @@ Matched on-cluster benchmark across **4× NVIDIA DGX Spark (GB10, `sm_121`, 64 K
 
 ---
 
+---
+
+## Voxel Garage 3D Agent Benchmark (2026-12-14)
+
+Exact same canonical Three.js voxel garage benchmark (`builder-prompt.md`, sha256 `f88e8390a7f7c43bad5635a58e28e7b4f3c90bc484719b12db84244c8d9d6473`), identical Three.js r180 starter, fixed camera (`-8.6, 10, 11.6 → 0.3, 0.9, 0`), `./tools/vision` pointed at its own model on `http://forge:8000/v1`, and blinded **GPT-6 Astra** 6-region zoomed referee (`seed 20261016`, both presentation orders, lower score kept):
+
+| Region (/30) | **DeepSeek 1214 (LIVE)** | GLM-5.3-Flash FP4 | DeepSeek 1017 | DeepSeek (prev) | Nemotron 3.5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pegboard + workbench | **20** | 17 | 16 | 17 | 8 |
+| Cabinet, plant, lamps | **24** | 23 | **24** | 11 | 10 |
+| Window + roll-up door | **21** | 19 | 18 | 17 | 11 |
+| Car on its pad | **17** | 16 | **17** | 15 | 11 |
+| Barrels + crate | **21** | 14 | 14 | 13 | 11 |
+| Lower-left props + mat | **16** | 14 | 9 | 14 | 9 |
+| **Total (/180)** | **119** | 103 | 98 | 87 | 60 |
+| **Wall time** | **36m 39s** | 82m 31s | 26m 51s | **16m 39s** | 23m 31s |
+| **Colour-hist overlap / empty bg** | **0.792 / 0.4%** | 0.69 / 0% | 0.47 / 2% | 0.77 / 23% | 0.56 / 50% |
+
+- **Telemetry (`forge:8000` Prometheus counters, solo window):** `34,289,104` prompt tokens (**`34,028,544` = `99.24%` prefix-cache hit**), `247,183` generated tokens across `262` requests (`172` agent turns + `80` vision model calls across `76` vision invocations, `171` tool calls with `2` errors, `33` self-screenshots, `0` console errors, `2.09 s` software WebGL render).
+- **Single-sample note:** One build per model, scored once by one judge (lower of two presentation orders kept; `8` flipped dims across `36` region×dimension cells).
+
+![DeepSeek V4.1 Flash 1214 Voxel Garage Referee Scorecard](../../docs/images/dsv41-1214-garage-scorecard-20261214.png)
+
+![DeepSeek V4.1 Flash 1214 Completed Three.js Garage Build](../../docs/images/dsv41-1214-garage-final-20261214.png)
+
+---
+
 ## Raw Receipts
 
 - Canonical `c=1` BST 1024 decode (`n=5`, `warmup=2`): [`dsv41-1214-decode-c1.txt`](raw/dsv41-1214-decode-c1.txt)
 - Canonical cold prefill ladder (`32K / 131K / 262K`, `0` cached): [`dsv41-1214-prefill-32k-131k-262k.json`](raw/dsv41-1214-prefill-32k-131k-262k.json)
 - `C=1/4/8/16` concurrency sweep, `6/6` tools, `6/6` non-think, vision OCR & 4-node RAM: [`dsv41-1214-concurrency-and-gates.json`](raw/dsv41-1214-concurrency-and-gates.json)
+- Voxel Garage blinded referee verdicts, pixel sanity & Prometheus run receipt: [`garage-results-d14.jsonl`](raw/garage-results-d14.jsonl) · [`garage-sanity-d14.json`](raw/garage-sanity-d14.json) · [`garage-run-d14.json`](raw/garage-run-d14.json)

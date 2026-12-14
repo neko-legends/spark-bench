@@ -23,11 +23,18 @@ The Sparks now serve official **DeepSeek V4.1 Flash 1214** (`deepseek-ai/DeepSee
 - **Cold prefill ladder (`prefill-ladder.py`, wall clock, `0` cached tokens):** **10,336.6 tok/s @ 32K** (`3.20 s`, **`+15.6%`** vs `1126` — first time crossing `10K` at 32K), **10,750.9 tok/s @ 131K** (`12.26 s`, **`+6.0%`** vs `1126`, **`+22.8%`** vs `1107`), and **10,681.6 tok/s @ 262K** (`24.67 s`, **`+6.1%`** vs `1126`). Warm 30K prefix-cache hits answer in **`0.29 s` TTFT** (`103,118 tok/s` effective).
 - **Concurrency, KV & headroom:** **1,048,576-token** context, **16.5 GiB** KV pool/rank, **32 concurrent seqs**, measuring **`145.5 / 254.6 / 329.9 / 423.5 tok/s`** aggregate across **`C=1 / C=4 / C=8 / C=16`** (`1024`-tok code sweep, `77.7–82.2%` DSpark acceptance) with **`15.36–16.46 GiB` `MemAvailable`** across all 4 Sparks.
 - **Quality, vision & harness gates:** **`6/6` tool calling** (including parallel multi-tool calls), **`6/6` non-thinking fidelity** (`0` think leaks), **`DS-121499` exact vision OCR canary (`0.81 s`)**, `3/3` short-prompt BOS sink sanity, and end-to-end verified on **DeepSeek Harness `dsh-v0.3.0-rc.2`**.
+- **3D Voxel Garage agent benchmark (pure Three.js, same `f88e8390…` prompt, blinded GPT-6 Astra 6-region referee, seed `20261016`):** **`119 / 180`** (**6-for-6 region sweep**, `36 m 39 s`, `0.792` colour-histogram overlap, `0` console errors, `99.24%` prefix-cache hit) — beating `GLM-5.3-Flash FP4` (`103`, `82 m 31 s`), `DeepSeek 1017` (`98`, `26 m 51 s`), `previous DeepSeek` (`87`), `Nemotron 3.5` (`60`), and every previous Blender MCP run (`108` high).
 - **2-minute rollback:** `spark-ds41f:1126-looped`, `~/projects/spark-ds41f-1126`, and `Infatoshi/DeepSeek-V4.1-Flash-1017-MXFP4-uncensored` remain untouched on all 4 Sparks (`1.2–1.4 TB` free/node).
 
-Details: [the 1214 upgrade receipt](results/dsv41-1214-20261214/REPORT.md) · [the 1126-looped rollback & A/B report](results/dsv41-1126-20261208/REPORT.md) · [the 1107 archived lane](#dsv41-1107) · [the TensorFold world](#dsv41-1017)
+Details: [the 1214 upgrade receipt](results/dsv41-1214-20261214/REPORT.md) · [the 1126-looped rollback & A/B report](results/dsv41-1126-20261208/REPORT.md) · [the 1107 archived lane](#dsv41-1107) · [the TensorFold world](#dsv41-1017) · [3D garage tests](#3d-tests)
 
 ![DeepSeek V4.1 Flash 1214 hits 10.75K prefill and 166.8 c1 on 4× DGX Spark](docs/images/dsv41-1214-upgrade-20261214.png)
+
+![DeepSeek V4.1 Flash 1214 Voxel Garage Referee Scorecard: 119/180 (6/6 sweep)](docs/images/dsv41-1214-garage-scorecard-20261214.png)
+
+| Reference image (the task) | DeepSeek V4.1 Flash 1214 final build (pure Three.js · `119 / 180` · `36m 39s` · `0` errors) |
+| :-: | :-: |
+| <img alt="Reference voxel garage image" src="docs/images/garage-test-reference-20261016.webp" width="460"> | <img alt="DeepSeek V4.1 Flash 1214 pure Three.js voxel garage build scoring 119/180" src="docs/images/dsv41-1214-garage-final-20261214.png" width="460"> |
 
 ---
 
@@ -37,7 +44,7 @@ One cluster, one model at a time. Click a lane for its recipe.
 
 | | Lane | Status | Best numbers |
 | :-: | --- | --- | --- |
-| ⚡ | **[DeepSeek V4.1 Flash 1214 · spark-ds41f 1214 (vLLM 0.35 + TileLang)](#now-serving)** | 🟢 **live** since 2026-12-14 · [upgrade report](results/dsv41-1214-20261214/REPORT.md) | **10,751 tok/s cold prefill @131K (`+6.0%`) · 10,337 @32K** · **166.8 tok/s c1 BST (`+2.8%`)** · **423.5 tok/s c16 code sweep** · **1,048,576 ctx · 32 seqs · 16.5 GiB KV** · `6/6` tools · `6/6` non-think · vision OCR `0.81 s` |
+| ⚡ | **[DeepSeek V4.1 Flash 1214 · spark-ds41f 1214 (vLLM 0.35 + TileLang)](#now-serving)** | 🟢 **live** since 2026-12-14 · [upgrade report](results/dsv41-1214-20261214/REPORT.md) | **10,751 tok/s cold prefill @131K (`+6.0%`) · 10,337 @32K** · **166.8 tok/s c1 BST (`+2.8%`)** · **423.5 tok/s c16 code sweep** · **3D voxel garage 119/180 (6/6 sweep)** · **1,048,576 ctx · 32 seqs · 16.5 GiB KV** |
 | ⚡ | **[DeepSeek V4.1 Flash 1017 · spark-ds41f 1126-looped (vLLM + TileLang)](#dsv41-1126)** | 🔁 **rollback** (live 2026-12-08 → 2026-12-14) · [A/B report](results/dsv41-1126-20261208/REPORT.md) | **10,145 tok/s cold prefill @131K** · **162.2 tok/s c1 / 175.8 c4 / 224.4 c8** · **1,048,576 context** · **32 seqs** · 16.5 GiB KV · ~97 s warm boot · optional `T=1/2/3` loop adapters |
 | ⚡ | **[DeepSeek V4.1 Flash 1017 · spark-ds41f 1107 (vLLM + TileLang)](#dsv41-1107)** | ⚪ archived (live 2026-11-07 → 2026-12-08) | **8,739 tok/s cold prefill @131K, wall clock** · **153.6 tok/s median for one code stream, server decode clock** · 524,288 context · 16,384 batch budget · TP4 switched fabric |
 | 🐋 | [DeepSeek V4.1 Flash 1017 · our TensorFold 1.1.2 rebase (Zig engine)](#dsv41-1017-tf112) | ⚪ archived (last live 2026-10-22 → 2026-11-07) | **313 tok/s aggregate with 8 streams** · 212 with 4 · warm boot 166 s · 15/15 determinism hashes unchanged · same pack, **512K context** · single-stream code/prose not yet re-measured on this build |
@@ -500,13 +507,19 @@ Sparks. Row D2 is Claude Code with its own model, as a reference point.
 
 <a id="3d-tests"></a>
 
-### 🏗️ 3D tests: four models build a garage from one reference image
+### 🏗️ 3D tests: five models build a garage from one reference image
 
 Each model ran as a coding agent with the same prompt file (sha256 `f88e8390…` voxel, `91540b15…` Blender), the same
 reference image, starter, tools and caps. It saw the reference only through its own vision. **Voxel:** write the
 garage as a three.js scene in code. **Blender:** build it by driving Blender over MCP. A neutral judge (GPT-6 Astra)
 compared six zoomed regions of each build with the reference, in both presentation orders, and kept the lower score
 (seed 20261016).
+
+**2026-12-14 update — DeepSeek V4.1 Flash 1214 (voxel three.js):** **`119 / 180`** (**6-for-6 region sweep** — wins pegboard `20`, window/door `21`, barrels/crate `21`, lower-left `16`; ties #1 on cabinet/lamps `24` and car `17`), **`36 m 39 s`**, **`0.792`** histogram overlap (`0.4%` empty bg), `0` console errors, `99.24%` prefix-cache hit on `vLLM 0.35`. Receipts: [`results/dsv41-1214-20261214/REPORT.md`](results/dsv41-1214-20261214/REPORT.md#voxel-garage-3d-agent-benchmark-2026-12-14).
+
+![DeepSeek V4.1 Flash 1214 Voxel Garage Blinded Referee Scorecard (119/180)](docs/images/dsv41-1214-garage-scorecard-20261214.png)
+
+*Historical four-model voxel + Blender grids from 2026-10-17 preserved below for reference:*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/3d-scores-dark-20261017.png">

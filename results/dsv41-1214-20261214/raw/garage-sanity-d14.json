@@ -1,0 +1,32 @@
+{
+ "ref": {
+  "red_pct": 1.11,
+  "yellow_pct": 0.96,
+  "white_pct": 7.06,
+  "green_pct": 0.27,
+  "warm_glow_pct": 0.72,
+  "sky_blue_pct": 0.5
+ },
+ "d14-final.png": {
+  "rmse_vs_ref": 56.3,
+  "hist_intersection": 0.792,
+  "empty_bg_pct": 0.4,
+  "red_pct": 1.63,
+  "yellow_pct": 2.01,
+  "white_pct": 5.72,
+  "green_pct": 1.05,
+  "warm_glow_pct": 0.6,
+  "sky_blue_pct": 0.64
+ },
+ "d14-raw-000.png": {
+  "rmse_vs_ref": 64.8,
+  "hist_intersection": 0.215,
+  "empty_bg_pct": 100.0,
+  "red_pct": 0.0,
+  "yellow_pct": 0.0,
+  "white_pct": 0.0,
+  "green_pct": 0.0,
+  "warm_glow_pct": 0.0,
+  "sky_blue_pct": 0.0
+ }
+}
