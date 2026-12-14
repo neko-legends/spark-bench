@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980">
+  <defs>
+    <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="gCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="gAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="gSlate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="980" fill="#10141b"/>
+
+  <!-- Header -->
+  <text x="72" y="64" fill="#95a7b9" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="600" letter-spacing="1.5">SPARK-BENCH · 2026-12-14 · LIVE UPGRADE RECEIPT</text>
+  <text x="72" y="124" fill="#f4f6f8" font-family="Arial,Helvetica,sans-serif" font-size="43" font-weight="700">DeepSeek V4.1 Flash 1214 hits 10.75K prefill &amp; 166.8 c1</text>
+  <text x="72" y="164" fill="#b7c5d3" font-family="Arial,Helvetica,sans-serif" font-size="21">spark-ds41f:1107 → 1126-looped (1017) → spark-ds41f:1214 (official 1214) · TP4 switched 200 GbE RoCE · vLLM 0.35 · CUDA 13.5.79</text>
+
+  <!-- LEFT PANEL: Cold Prefill Ladder (3 generations: 1107, 1126, 1214) -->
+  <rect x="72" y="198" width="714" height="528" rx="14" fill="#171f2a" stroke="#253041" stroke-width="1.5"/>
+  <text x="104" y="242" fill="#f1f5f8" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700">Cold Prefill Ladder (tok/s, wall clock)</text>
+  <text x="104" y="270" fill="#95a7b9" font-family="Arial,Helvetica,sans-serif" font-size="16">prefill-ladder.py · unique uncached prefix · max_tokens=1 · 0% prefix cache hit</text>
+
+  <!-- Y-axis grid for Left Panel: y in [315..635] => height 320 for 7000..11500 (320 / 4500 = 0.071111 px per tok/s) -->
+  <!-- y(v) = 635 - (v - 7000) * 0.071111 -->
+  <!-- 11500 -> 315, 11000 -> 350.6, 10000 -> 421.7, 9000 -> 492.8, 8000 -> 563.9, 7000 -> 635 -->
+  <g stroke="#263242" stroke-width="1">
+    <line x1="158" y1="351" x2="754" y2="351"/>
+    <line x1="158" y1="493" x2="754" y2="493"/>
+    <line x1="158" y1="564" x2="754" y2="564"/>
+    <line x1="158" y1="635" x2="754" y2="635"/>
+  </g>
+  <!-- 10K milestone dashed line -->
+  <line x1="158" y1="422" x2="754" y2="422" stroke="#4ade80" stroke-width="1.8" stroke-dasharray="8 6"/>
+  <text x="164" y="412" fill="#4ade80" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" text-anchor="start">10K milestone</text>
+
+  <!-- Y-axis labels -->
+  <g fill="#8ea1b5" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="end">
+    <text x="148" y="356">11k</text>
+    <text x="148" y="427" fill="#4ade80" font-weight="700">10k</text>
+    <text x="148" y="498">9k</text>
+    <text x="148" y="569">8k</text>
+    <text x="148" y="640">7k</text>
+  </g>
+
+  <!-- Group 1: 32K (1107=8833 -> y=505, h=130; 1126=8940 -> y=497, h=138; 1214=10337 -> y=398, h=237) -->
+  <rect x="180" y="505" width="52" height="130" rx="5" fill="url(#gSlate)"/>
+  <text x="206" y="497" fill="#cbd5e1" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" text-anchor="middle">8,833</text>
+
+  <rect x="238" y="497" width="52" height="138" rx="5" fill="url(#gCyan)"/>
+  <text x="264" y="489" fill="#7dd3fc" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" text-anchor="middle">8,940</text>
+
+  <rect x="296" y="398" width="54" height="237" rx="5" fill="url(#gGreen)"/>
+  <text x="323" y="388" fill="#4ade80" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" text-anchor="middle">10,337</text>
+  <text x="323" y="425" fill="#052e16" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" text-anchor="middle">+15.6%</text>
+
+  <text x="264" y="663" fill="#e2e8f0" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="middle">32K prompt</text>
+  <text x="264" y="684" fill="#4ade80" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" text-anchor="middle">3.70s → 3.20s</text>
+
+  <!-- Group 2: 131K (1107=8752 -> y=510, h=125; 1126=10145 -> y=411, h=224; 1214=10751 -> y=368, h=267) -->
+  <rect x="380" y="510" width="52" height="125" rx="5" fill="url(#gSlate)"/>
+  <text x="406" y="502" fill="#cbd5e1" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" text-anchor="middle">8,752</text>
+
+  <rect x="438" y="411" width="52" height="224" rx="5" fill="url(#gCyan)"/>
+  <text x="464" y="403" fill="#7dd3fc" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" text-anchor="middle">10,145</text>
+
+  <rect x="496" y="368" width="54" height="267" rx="5" fill="url(#gGreen)"/>
+  <text x="523" y="358" fill="#4ade80" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" text-anchor="middle">10,751</text>
+  <text x="523" y="396" fill="#052e16" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" text-anchor="middle">+6.0%</text>
+
+  <text x="464" y="663" fill="#e2e8f0" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="middle">131K prompt</text>
+  <text x="464" y="684" fill="#4ade80" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" text-anchor="middle">12.99s → 12.26s</text>
+
+  <!-- Group 3: 262K (1107=N/A; 1126=10064 -> y=417, h=218; 1214=10682 -> y=373, h=262) -->
+  <rect x="580" y="535" width="52" height="100" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="606" y="588" fill="#64748b" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" text-anchor="middle">N/A</text>
+
+  <rect x="638" y="417" width="52" height="218" rx="5" fill="url(#gCyan)"/>
+  <text x="664" y="409" fill="#7dd3fc" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" text-anchor="middle">10,064</text>
+
+  <rect x="696" y="373" width="54" height="262" rx="5" fill="url(#gGreen)"/>
+  <text x="723" y="363" fill="#4ade80" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" text-anchor="middle">10,682</text>
+  <text x="723" y="401" fill="#052e16" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" text-anchor="middle">+6.1%</text>
+
+  <text x="664" y="663" fill="#e2e8f0" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="middle">262K prompt</text>
+  <text x="664" y="684" fill="#4ade80" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" text-anchor="middle">26.17s → 24.67s</text>
+
+  <!-- Legend Left -->
+  <rect x="104" y="700" width="14" height="12" rx="3" fill="url(#gSlate)"/>
+  <text x="124" y="711" fill="#b7c5d3" font-family="Arial,Helvetica,sans-serif" font-size="13">1107</text>
+  <rect x="172" y="700" width="14" height="12" rx="3" fill="url(#gCyan)"/>
+  <text x="192" y="711" fill="#b7c5d3" font-family="Arial,Helvetica,sans-serif" font-size="13">1126-looped (1017)</text>
+  <rect x="330" y="700" width="14" height="12" rx="3" fill="url(#gGreen)"/>
+  <text x="350" y="711" fill="#b7c5d3" font-family="Arial,Helvetica,sans-serif" font-size="13">1214 (live, % vs 1126)</text>
+  <text x="754" y="711" fill="#64748b" font-family="Arial,Helvetica,sans-serif" font-size="13" text-anchor="end">y-axis starts at 7,000</text>
+
+  <!-- RIGHT PANEL: Decode & Concurrency Scaling -->
+  <rect x="814" y="198" width="714" height="528" rx="14" fill="#171f2a" stroke="#253041" stroke-width="1.5"/>
+  <text x="846" y="242" fill="#f1f5f8" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700">Decode &amp; Concurrency Scaling (tok/s)</text>
+  <text x="846" y="270" fill="#95a7b9" font-family="Arial,Helvetica,sans-serif" font-size="15">Left: bench-decode.py c=1 BST (n=5) · Right: 1214 code sweep (1024 tok)</text>
+
+  <!-- Y-axis grid for Right Panel: y in [315..635] => height 320 for 0..450 (320 / 450 = 0.71111 px per tok/s) -->
+  <!-- y(v) = 635 - v * 0.71111 -->
+  <!-- 450 -> 315, 400 -> 351, 300 -> 422, 200 -> 493, 100 -> 564, 0 -> 635 -->
+  <g stroke="#263242" stroke-width="1">
+    <line x1="896" y1="315" x2="1496" y2="315"/>
+    <line x1="896" y1="351" x2="1496" y2="351"/>
+    <line x1="896" y1="422" x2="1496" y2="422"/>
+    <line x1="896" y1="493" x2="1496" y2="493"/>
+    <line x1="896" y1="564" x2="1496" y2="564"/>
+    <line x1="896" y1="635" x2="1496" y2="635"/>
+  </g>
+  <g fill="#8ea1b5" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="end">
+    <text x="886" y="320">450</text>
+    <text x="886" y="356">400</text>
+    <text x="886" y="427">300</text>
+    <text x="886" y="498">200</text>
+    <text x="886" y="569">100</text>
+    <text x="886" y="640">0</text>
+  </g>
+
+  <!-- Vertical divider separating BST c=1 vs 1214 concurrency sweep -->
+  <line x1="1126" y1="304" x2="1126" y2="640" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- BST c=1 triplet: 1107=151.6 (y=527, h=108), 1126=162.2 (y=520, h=115), 1214=166.8 (y=516, h=119) -->
+  <rect x="912" y="527" width="60" height="108" rx="5" fill="url(#gSlate)"/>
+  <text x="942" y="518" fill="#cbd5e1" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" text-anchor="middle">151.6</text>
+  <text x="942" y="551" fill="#e2e8f0" font-family="Arial,Helvetica,sans-serif" font-size="12" text-anchor="middle">1107</text>
+
+  <rect x="980" y="520" width="60" height="115" rx="5" fill="url(#gCyan)"/>
+  <text x="1010" y="511" fill="#7dd3fc" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" text-anchor="middle">162.2</text>
+  <text x="1010" y="544" fill="#082f49" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" text-anchor="middle">1126</text>
+
+  <rect x="1048" y="516" width="62" height="119" rx="5" fill="url(#gAmber)"/>
+  <text x="1079" y="507" fill="#fcd34d" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" text-anchor="middle">166.8</text>
+  <text x="1079" y="540" fill="#451a03" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" text-anchor="middle">1214</text>
+  <text x="1079" y="558" fill="#451a03" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" text-anchor="middle">+2.8%</text>
+
+  <text x="1011" y="663" fill="#e2e8f0" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" text-anchor="middle">c=1 BST Code</text>
+  <text x="1011" y="684" fill="#95a7b9" font-family="Arial,Helvetica,sans-serif" font-size="13" text-anchor="middle">think OFF · sd 0.26</text>
+
+  <!-- 1214 Code Concurrency Sweep: C1=145.5 (y=532, h=103), C4=254.6 (y=454, h=181), C8=329.9 (y=400, h=235), C16=423.5 (y=334, h=301) -->
+  <rect x="1152" y="532" width="72" height="103" rx="5" fill="url(#gCyan)"/>
+  <text x="1188" y="523" fill="#7dd3fc" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" text-anchor="middle">145.5</text>
+  <text x="1188" y="663" fill="#e2e8f0" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" text-anchor="middle">C=1</text>
+  <text x="1188" y="684" fill="#8ea1b5" font-family="Arial,Helvetica,sans-serif" font-size="12" text-anchor="middle">145.5/str</text>
+
+  <rect x="1240" y="454" width="72" height="181" rx="5" fill="url(#gCyan)"/>
+  <text x="1276" y="445" fill="#7dd3fc" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" text-anchor="middle">254.6</text>
+  <text x="1276" y="482" fill="#082f49" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" text-anchor="middle">1.75×</text>
+  <text x="1276" y="663" fill="#e2e8f0" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" text-anchor="middle">C=4</text>
+  <text x="1276" y="684" fill="#8ea1b5" font-family="Arial,Helvetica,sans-serif" font-size="12" text-anchor="middle">63.6/str</text>
+
+  <rect x="1328" y="400" width="72" height="235" rx="5" fill="url(#gCyan)"/>
+  <text x="1364" y="391" fill="#7dd3fc" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" text-anchor="middle">329.9</text>
+  <text x="1364" y="428" fill="#082f49" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" text-anchor="middle">2.27×</text>
+  <text x="1364" y="663" fill="#e2e8f0" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" text-anchor="middle">C=8</text>
+  <text x="1364" y="684" fill="#8ea1b5" font-family="Arial,Helvetica,sans-serif" font-size="12" text-anchor="middle">41.2/str</text>
+
+  <rect x="1416" y="334" width="74" height="301" rx="5" fill="url(#gGreen)"/>
+  <text x="1453" y="325" fill="#4ade80" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="middle">423.5</text>
+  <text x="1453" y="362" fill="#052e16" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" text-anchor="middle">2.91×</text>
+  <text x="1453" y="663" fill="#e2e8f0" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" text-anchor="middle">C=16</text>
+  <text x="1453" y="684" fill="#4ade80" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" text-anchor="middle">26.5/str</text>
+
+  <text x="1496" y="711" fill="#64748b" font-family="Arial,Helvetica,sans-serif" font-size="13" text-anchor="end">max 32 seqs · DSpark accept 77.7–82.2%</text>
+
+  <!-- BOTTOM KPI STRIP (4 cards) -->
+  <rect x="72" y="750" width="346" height="148" rx="12" fill="#171f2a" stroke="#253041" stroke-width="1.5"/>
+  <text x="98" y="786" fill="#95a7b9" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="600">PEAK COLD PREFILL</text>
+  <text x="98" y="838" fill="#4ade80" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700">10,751 tok/s</text>
+  <text x="98" y="872" fill="#cbd5e1" font-family="Arial,Helvetica,sans-serif" font-size="15">@131K (+6.0% vs 1126) · 10.3K @32K</text>
+
+  <rect x="442" y="750" width="346" height="148" rx="12" fill="#171f2a" stroke="#253041" stroke-width="1.5"/>
+  <text x="468" y="786" fill="#95a7b9" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="600">C=1 BST DECODE</text>
+  <text x="468" y="838" fill="#fcd34d" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700">166.8 tok/s</text>
+  <text x="468" y="872" fill="#cbd5e1" font-family="Arial,Helvetica,sans-serif" font-size="15">+2.8% vs 1126 · +10.1% vs 1107</text>
+
+  <rect x="812" y="750" width="346" height="148" rx="12" fill="#171f2a" stroke="#253041" stroke-width="1.5"/>
+  <text x="838" y="786" fill="#95a7b9" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="600">C=16 AGGREGATE</text>
+  <text x="838" y="838" fill="#38bdf8" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700">423.5 tok/s</text>
+  <text x="838" y="872" fill="#cbd5e1" font-family="Arial,Helvetica,sans-serif" font-size="15">26.5/stream · 1M ctx · 16.5 GiB KV</text>
+
+  <rect x="1182" y="750" width="346" height="148" rx="12" fill="#171f2a" stroke="#253041" stroke-width="1.5"/>
+  <text x="1208" y="786" fill="#95a7b9" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="600">GATES &amp; HEADROOM</text>
+  <text x="1208" y="838" fill="#4ade80" font-family="Arial,Helvetica,sans-serif" font-size="33" font-weight="700">6/6 · 6/6 · OCR</text>
+  <text x="1208" y="872" fill="#cbd5e1" font-family="Arial,Helvetica,sans-serif" font-size="15">tools · non-think · 0.81s · 16 GiB free</text>
+
+  <!-- Footer -->
+  <text x="72" y="944" fill="#7c90a6" font-family="Arial,Helvetica,sans-serif" font-size="16">Receipts: results/dsv41-1214-20261214/REPORT.md · vLLM 0.35 · TileLang v0.1.16 · CUDA 13.5.79 · sparknet v0.6.0 · rollback spark-ds41f:1126-looped preserved</text>
+</svg>
