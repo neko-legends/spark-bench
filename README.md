@@ -26,7 +26,7 @@ The Sparks now serve official **DeepSeek V4.1 Flash 1214** (`deepseek-ai/DeepSee
 - **3D Voxel Garage agent benchmark (pure Three.js, same `f88e8390…` prompt, blinded GPT-6 Astra 6-region referee, seed `20261016`):** **`119 / 180`** (**6-for-6 region sweep**, `36 m 39 s`, `0.792` colour-histogram overlap, `0` console errors, `99.24%` prefix-cache hit) — beating `GLM-5.3-Flash FP4` (`103`, `82 m 31 s`), `DeepSeek 1017` (`98`, `26 m 51 s`), `previous DeepSeek` (`87`), `Nemotron 3.5` (`60`), and every previous Blender MCP run (`108` high).
 - **2-minute rollback:** `spark-ds41f:1126-looped`, `~/projects/spark-ds41f-1126`, and `Infatoshi/DeepSeek-V4.1-Flash-1017-MXFP4-uncensored` remain untouched on all 4 Sparks (`1.2–1.4 TB` free/node).
 
-Details: [the 1214 upgrade receipt](results/dsv41-1214-20261214/REPORT.md) · [the 1126-looped rollback & A/B report](results/dsv41-1126-20261208/REPORT.md) · [the 1107 archived lane](#dsv41-1107) · [the TensorFold world](#dsv41-1017) · [3D garage tests](#3d-tests)
+Details: [the 1214 upgrade receipt](results/dsv41-1214-20261214/REPORT.md) · [the 1126-looped rollback & A/B report](results/dsv41-1126-20261208/REPORT.md) · [the 1107 archived lane](#dsv41-1107) · [the TensorFold world](#dsv41-1017) · [3D garage tests](#3d-tests) · [🎬 build timelapse video on X](https://x.com/softpoo/status/2132590827952320863)
 
 ![DeepSeek V4.1 Flash 1214 hits 10.75K prefill and 166.8 c1 on 4× DGX Spark](docs/images/dsv41-1214-upgrade-20261214.png)
 
@@ -515,7 +515,7 @@ garage as a three.js scene in code. **Blender:** build it by driving Blender ove
 compared six zoomed regions of each build with the reference, in both presentation orders, and kept the lower score
 (seed 20261016).
 
-**2026-12-14 update — DeepSeek V4.1 Flash 1214 (voxel three.js):** **`119 / 180`** (**6-for-6 region sweep** — wins pegboard `20`, window/door `21`, barrels/crate `21`, lower-left `16`; ties #1 on cabinet/lamps `24` and car `17`), **`36 m 39 s`**, **`0.792`** histogram overlap (`0.4%` empty bg), `0` console errors, `99.24%` prefix-cache hit on `vLLM 0.35`. Receipts: [`results/dsv41-1214-20261214/REPORT.md`](results/dsv41-1214-20261214/REPORT.md#voxel-garage-3d-agent-benchmark-2026-12-14).
+**2026-12-14 update — DeepSeek V4.1 Flash 1214 (voxel three.js):** **`119 / 180`** (**6-for-6 region sweep** — wins pegboard `20`, window/door `21`, barrels/crate `21`, lower-left `16`; ties #1 on cabinet/lamps `24` and car `17`), **`36 m 39 s`**, **`0.792`** histogram overlap (`0.4%` empty bg), `0` console errors, `99.24%` prefix-cache hit on `vLLM 0.35`. Receipts: [`results/dsv41-1214-20261214/REPORT.md`](results/dsv41-1214-20261214/REPORT.md#voxel-garage-3d-agent-benchmark-2026-12-14) · [🎬 Watch the build timelapse on X](https://x.com/softpoo/status/2132590827952320863).
 
 ![DeepSeek V4.1 Flash 1214 Voxel Garage Blinded Referee Scorecard (119/180)](docs/images/dsv41-1214-garage-scorecard-20261214.png)
 

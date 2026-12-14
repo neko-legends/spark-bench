@@ -79,6 +79,8 @@ Matched on-cluster benchmark across **4× NVIDIA DGX Spark (GB10, `sm_121`, 64 K
 
 ## Voxel Garage 3D Agent Benchmark (2026-12-14)
 
+🎬 **[Watch the 1080p 60 FPS build timelapse + 3D orbit on X](https://x.com/softpoo/status/2132590827952320863)**
+
 Exact same canonical Three.js voxel garage benchmark (`builder-prompt.md`, sha256 `f88e8390a7f7c43bad5635a58e28e7b4f3c90bc484719b12db84244c8d9d6473`), identical Three.js r180 starter, fixed camera (`-8.6, 10, 11.6 → 0.3, 0.9, 0`), `./tools/vision` pointed at its own model on `http://forge:8000/v1`, and blinded **GPT-6 Astra** 6-region zoomed referee (`seed 20261016`, both presentation orders, lower score kept):
 
 | Region (/30) | **DeepSeek 1214 (LIVE)** | GLM-5.3-Flash FP4 | DeepSeek 1017 | DeepSeek (prev) | Nemotron 3.5 |
