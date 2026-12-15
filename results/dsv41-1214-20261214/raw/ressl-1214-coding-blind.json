@@ -1,0 +1,180 @@
+{
+  "thinking_off": {
+    "passed": 9,
+    "total": 10,
+    "checks_ran": 73,
+    "checks_total": 81,
+    "wall_s": 10.73,
+    "rows": [
+      {
+        "case_id": "c01",
+        "extract": true,
+        "passed": true,
+        "checks_total": 7,
+        "checks_ran": 7,
+        "wall_s": 1.04
+      },
+      {
+        "case_id": "c02",
+        "extract": true,
+        "passed": true,
+        "checks_total": 8,
+        "checks_ran": 8,
+        "wall_s": 1.42
+      },
+      {
+        "case_id": "c03",
+        "extract": true,
+        "passed": true,
+        "checks_total": 5,
+        "checks_ran": 5,
+        "wall_s": 1.27
+      },
+      {
+        "case_id": "c04",
+        "extract": true,
+        "passed": true,
+        "checks_total": 14,
+        "checks_ran": 14,
+        "wall_s": 0.99
+      },
+      {
+        "case_id": "c05",
+        "extract": true,
+        "passed": true,
+        "checks_total": 10,
+        "checks_ran": 10,
+        "wall_s": 1.77
+      },
+      {
+        "case_id": "c06",
+        "extract": true,
+        "passed": true,
+        "checks_total": 8,
+        "checks_ran": 8,
+        "wall_s": 1.1
+      },
+      {
+        "case_id": "c07",
+        "extract": true,
+        "passed": false,
+        "checks_total": 8,
+        "checks_ran": 0,
+        "wall_s": 1.01
+      },
+      {
+        "case_id": "c08",
+        "extract": true,
+        "passed": true,
+        "checks_total": 7,
+        "checks_ran": 7,
+        "wall_s": 0.82
+      },
+      {
+        "case_id": "c09",
+        "extract": true,
+        "passed": true,
+        "checks_total": 8,
+        "checks_ran": 8,
+        "wall_s": 0.67
+      },
+      {
+        "case_id": "c10",
+        "extract": true,
+        "passed": true,
+        "checks_total": 6,
+        "checks_ran": 6,
+        "wall_s": 0.63
+      }
+    ]
+  },
+  "thinking_on": {
+    "passed": 10,
+    "total": 10,
+    "checks_ran": 81,
+    "checks_total": 81,
+    "wall_s": 117.15,
+    "rows": [
+      {
+        "case_id": "c01",
+        "extract": true,
+        "passed": true,
+        "checks_total": 7,
+        "checks_ran": 7,
+        "wall_s": 2.57
+      },
+      {
+        "case_id": "c02",
+        "extract": true,
+        "passed": true,
+        "checks_total": 8,
+        "checks_ran": 8,
+        "wall_s": 11.88
+      },
+      {
+        "case_id": "c03",
+        "extract": true,
+        "passed": true,
+        "checks_total": 5,
+        "checks_ran": 5,
+        "wall_s": 2.79
+      },
+      {
+        "case_id": "c04",
+        "extract": true,
+        "passed": true,
+        "checks_total": 14,
+        "checks_ran": 14,
+        "wall_s": 7.35
+      },
+      {
+        "case_id": "c05",
+        "extract": true,
+        "passed": true,
+        "checks_total": 10,
+        "checks_ran": 10,
+        "wall_s": 5.44
+      },
+      {
+        "case_id": "c06",
+        "extract": true,
+        "passed": true,
+        "checks_total": 8,
+        "checks_ran": 8,
+        "wall_s": 5.09
+      },
+      {
+        "case_id": "c07",
+        "extract": true,
+        "passed": true,
+        "checks_total": 8,
+        "checks_ran": 8,
+        "wall_s": 48.04
+      },
+      {
+        "case_id": "c08",
+        "extract": true,
+        "passed": true,
+        "checks_total": 7,
+        "checks_ran": 7,
+        "wall_s": 30.02
+      },
+      {
+        "case_id": "c09",
+        "extract": true,
+        "passed": true,
+        "checks_total": 8,
+        "checks_ran": 8,
+        "wall_s": 1.71
+      },
+      {
+        "case_id": "c10",
+        "extract": true,
+        "passed": true,
+        "checks_total": 6,
+        "checks_ran": 6,
+        "wall_s": 2.27
+      }
+    ]
+  }
+}

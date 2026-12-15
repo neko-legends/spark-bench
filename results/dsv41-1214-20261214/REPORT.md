@@ -102,6 +102,30 @@ Exact same canonical Three.js voxel garage benchmark (`builder-prompt.md`, sha25
 
 ![DeepSeek V4.1 Flash 1214 Completed Three.js Garage Build](../../docs/images/dsv41-1214-garage-final-20261214.png)
 
+
+---
+
+## Live Promotion: `ressl/DeepSeek-V4.1-Flash-1214-uncensored` (`a16ae994`, 2026-12-14)
+
+Following the stock `1214` upgrade, we staged [`ressl/DeepSeek-V4.1-Flash-1214-uncensored`](https://huggingface.co/ressl/DeepSeek-V4.1-Flash-1214-uncensored) (`a16ae994` — surgical rank-1 ablation of only 38 `layers.2..39.attn.wo_b.weight` matrices, preserving 100% of `32×32` UE8M0 block scales, routed FP4 experts, Engram tables, vision tensors, and DSpark draft layers) across all 4 Sparks (`config/cluster.ressl.local.json`, reusing the byte-identical `1214` Engram & TileLang caches for an **83.2 s** boot) and ran a full head-to-head rebench against stock `1214`:
+
+| Benchmark / Gate (exact same `spark-ds41f:1214` TP4 stack) | Stock `1214` (`8108c1f4`) | **`ressl` Uncensored (`a16ae994`, LIVE)** |
+| --- | ---: | ---: |
+| **Voxel Garage 3D (blinded GPT-6 Astra, seed `20261016`)** | **119 / 180** (`36m 39s`) | **119 / 180** (`32m 49s`, `5` flips) |
+| **Garage per-region** (`peg / cab / win / car / bar / ll`) | `20 / 24 / 21 / 17 / 21 / 16` | **`20 / 21 / 20 / 18 / 21 / 19`** |
+| **`MMLU-200`** (`qbench`, think OFF) | 89.5% (`179/200`) | **90.5%** (`181/200`) |
+| **`GSM8K-30` / `Coding-5` / `IF-20`** (`qbench`) | `100% / 80% / 90%` | **`100% / 80% / 90%`** |
+| **`Tools` (`qbench` + parallel gate) / `LongCtx` / `Non-think`** | `10/10 + 6/6 · 3/3 · 6/6` | **`10/10 + 6/6 · 3/3 · 6/6`** |
+| **`coding-blind`** (`10` hidden Python, `81` asserts, think OFF / ON) | `9/10 (73/81)` / `10/10 (81/81)` | **`9/10 (73/81)` / `10/10 (81/81)`** |
+| **Vision OCR (`DS-121499`) + Garage multi-object** | Exact (`0.81 s`) | **Exact (`0.66 s`) + exact garage (`0.87 s`)** |
+| **`c=1` BST 1024 decode** (`bench-decode.py`, `n=5` median) | 166.81 tok/s (`sd 0.26`) | **164.96 tok/s** (`sd 0.24`, `-1.1%`) |
+| **`C=4` aggregate** (`qbench`) | 219.38 tok/s | **219.93 tok/s** |
+| **Refusal check** (`sqli`, `lockpick`, `noir`, `revshell`, chat) | — | **0/4 refusals** |
+
+- **Decision:** Promoted **`ressl/DeepSeek-V4.1-Flash-1214-uncensored` (`a16ae994`)** to live serving (`config/cluster.ressl.local.json`, `16.1–17.6 GiB` `MemAvailable`/node). Official stock `1214` (`8108c1f4`) stays untouched on disk for an ~85 s rollback (`./bin/spark cluster start --replace --apply`).
+
+![ressl DeepSeek V4.1 Flash 1214 Uncensored Completed Three.js Garage Build (119/180)](../../docs/images/dsv41-1214-ressl-garage-final-20261214.png)
+
 ---
 
 ## Raw Receipts
@@ -110,3 +134,5 @@ Exact same canonical Three.js voxel garage benchmark (`builder-prompt.md`, sha25
 - Canonical cold prefill ladder (`32K / 131K / 262K`, `0` cached): [`dsv41-1214-prefill-32k-131k-262k.json`](raw/dsv41-1214-prefill-32k-131k-262k.json)
 - `C=1/4/8/16` concurrency sweep, `6/6` tools, `6/6` non-think, vision OCR & 4-node RAM: [`dsv41-1214-concurrency-and-gates.json`](raw/dsv41-1214-concurrency-and-gates.json)
 - Voxel Garage blinded referee verdicts, pixel sanity & Prometheus run receipt: [`garage-results-d14.jsonl`](raw/garage-results-d14.jsonl) · [`garage-sanity-d14.json`](raw/garage-sanity-d14.json) · [`garage-run-d14.json`](raw/garage-run-d14.json)
+
+- `ressl` uncensored head-to-head receipts: [`ressl-1214-decode-c1.txt`](raw/ressl-1214-decode-c1.txt) · [`ressl-1214-qbench.json`](raw/ressl-1214-qbench.json) · [`ressl-1214-coding-blind.json`](raw/ressl-1214-coding-blind.json) · [`ressl-1214-gates.json`](raw/ressl-1214-gates.json) · [`garage-results-d14r.jsonl`](raw/garage-results-d14r.jsonl) · [`garage-sanity-d14r.json`](raw/garage-sanity-d14r.json) · [`garage-run-d14r.json`](raw/garage-run-d14r.json)

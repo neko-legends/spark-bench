@@ -1,0 +1,32 @@
+{
+ "ref": {
+  "red_pct": 1.11,
+  "yellow_pct": 0.96,
+  "white_pct": 7.06,
+  "green_pct": 0.27,
+  "warm_glow_pct": 0.72,
+  "sky_blue_pct": 0.5
+ },
+ "d14r-final.png": {
+  "rmse_vs_ref": 61.0,
+  "hist_intersection": 0.719,
+  "empty_bg_pct": 2.6,
+  "red_pct": 0.92,
+  "yellow_pct": 1.6,
+  "white_pct": 3.66,
+  "green_pct": 0.32,
+  "warm_glow_pct": 0.85,
+  "sky_blue_pct": 0.24
+ },
+ "d14r-raw-000.png": {
+  "rmse_vs_ref": 64.8,
+  "hist_intersection": 0.215,
+  "empty_bg_pct": 100.0,
+  "red_pct": 0.0,
+  "yellow_pct": 0.0,
+  "white_pct": 0.0,
+  "green_pct": 0.0,
+  "warm_glow_pct": 0.0,
+  "sky_blue_pct": 0.0
+ }
+}
