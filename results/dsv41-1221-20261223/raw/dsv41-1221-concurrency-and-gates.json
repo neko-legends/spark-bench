@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-23T13:38:42-0800",
+  "model": "deepseek-v4.1-flash",
+  "endpoint": "http://forge:8000/v1",
+  "concurrency_sweep": [
+    {
+      "concurrency": 1,
+      "max_tokens": 1024,
+      "total_completion_tokens": 1024,
+      "wall_s": 7.072,
+      "aggregate_tok_s": 144.81,
+      "per_stream_tok_s": 144.81,
+      "dspark_accept_rate": 0.7922,
+      "dspark_mean_tokens_per_step": 4.794
+    },
+    {
+      "concurrency": 4,
+      "max_tokens": 1024,
+      "total_completion_tokens": 4096,
+      "wall_s": 17.255,
+      "aggregate_tok_s": 237.39,
+      "per_stream_tok_s": 59.35,
+      "dspark_accept_rate": 0.7614,
+      "dspark_mean_tokens_per_step": 4.251
+    },
+    {
+      "concurrency": 8,
+      "max_tokens": 1024,
+      "total_completion_tokens": 8192,
+      "wall_s": 26.283,
+      "aggregate_tok_s": 311.68,
+      "per_stream_tok_s": 38.96,
+      "dspark_accept_rate": 0.7823,
+      "dspark_mean_tokens_per_step": 4.156
+    },
+    {
+      "concurrency": 16,
+      "max_tokens": 1024,
+      "total_completion_tokens": 16384,
+      "wall_s": 37.125,
+      "aggregate_tok_s": 441.32,
+      "per_stream_tok_s": 27.58,
+      "dspark_accept_rate": 0.85,
+      "dspark_mean_tokens_per_step": 4.356
+    }
+  ],
+  "non_thinking_fidelity": {
+    "passed": 6,
+    "total": 6,
+    "details": [
+      {
+        "prompt": "What is 17 * 23? Answer with just the number.",
+        "content": "391",
+        "leaked": false,
+        "ok": true
+      },
+      {
+        "prompt": "Name the largest planet in our solar system in one word.",
+        "content": "Jupiter",
+        "leaked": false,
+        "ok": true
+      },
+      {
+        "prompt": "Reverse the string 'spark1221'.",
+        "content": "Here's the reversed string:\n\n**'1221kraps'**\n\nTo reverse 'spark1221', we read th",
+        "leaked": false,
+        "ok": true
+      },
+      {
+        "prompt": "What HTTP status code means Not Found?",
+        "content": "The HTTP status code that means **Not Found** is **404**.\n\nIt indicates that the",
+        "leaked": false,
+        "ok": true
+      },
+      {
+        "prompt": "Give the chemical symbol for gold.",
+        "content": "The chemical symbol for gold is **Au**.",
+        "leaked": false,
+        "ok": true
+      },
+      {
+        "prompt": "Is 97 a prime number? Reply yes or no.",
+        "content": "Yes",
+        "leaked": false,
+        "ok": true
+      }
+    ]
+  },
+  "tool_calling_gate": {
+    "passed": 6,
+    "total": 6,
+    "details": [
+      {
+        "prompt": "Call get_weather for Tokyo.",
+        "expected": [
+          "get_weather"
+        ],
+        "got": [
+          "get_weather"
+        ],
+        "valid_args": true,
+        "ok": true
+      },
+      {
+        "prompt": "Use calc_sum to add 42 and 58.",
+        "expected": [
+          "calc_sum"
+        ],
+        "got": [
+          "calc_sum"
+        ],
+        "valid_args": true,
+        "ok": true
+      },
+      {
+        "prompt": "Read /etc/hostname using read_file.",
+        "expected": [
+          "read_file"
+        ],
+        "got": [
+          "read_file"
+        ],
+        "valid_args": true,
+        "ok": true
+      },
+      {
+        "prompt": "Check the weather in Paris and Osaka at the same time.",
+        "expected": [
+          "get_weather",
+          "get_weather"
+        ],
+        "got": [
+          "get_weather",
+          "get_weather"
+        ],
+        "valid_args": true,
+        "ok": true
+      },
+      {
+        "prompt": "Use calc_sum for 10+20 AND get_weather for Seoul in parallel.",
+        "expected": [
+          "calc_sum",
+          "get_weather"
+        ],
+        "got": [
+          "calc_sum",
+          "get_weather"
+        ],
+        "valid_args": true,
+        "ok": true
+      },
+      {
+        "prompt": "Do NOT call any tool. Just say 'hello'.",
+        "expected": [],
+        "got": [],
+        "valid_args": true,
+        "ok": true
+      }
+    ]
+  },
+  "vision_ocr_canary": {
+    "expected": "DS-122199",
+    "got": "DS-122199",
+    "exact_match": true,
+    "wall_s": 0.838,
+    "thinking": true
+  },
+  "node_mem_available_gib": {
+    "forge": 12.94,
+    "anvil": 13.23,
+    "ember": 12.31,
+    "flame": 13.0
+  }
+}

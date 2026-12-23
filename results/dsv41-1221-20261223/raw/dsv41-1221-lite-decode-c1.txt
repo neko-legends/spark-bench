@@ -1,0 +1,40 @@
+warmup 2 then n=5
+warmup 1: {'tok': 1024, 'ttft': 0.152, 'wall_tok_s': 204.81, 'server_tok_s': 204.91, 'success_delta': 1.0}
+warmup 2: {'tok': 1024, 'ttft': 0.155, 'wall_tok_s': 203.53, 'server_tok_s': 203.66, 'success_delta': 1.0}
+meas 1: {'tok': 1024, 'ttft': 0.148, 'wall_tok_s': 209.53, 'server_tok_s': 209.67, 'success_delta': 1.0}
+meas 2: {'tok': 1024, 'ttft': 0.153, 'wall_tok_s': 209.37, 'server_tok_s': 209.45, 'success_delta': 1.0}
+meas 3: {'tok': 1024, 'ttft': 0.153, 'wall_tok_s': 205.37, 'server_tok_s': 205.58, 'success_delta': 1.0}
+meas 4: {'tok': 1024, 'ttft': 0.152, 'wall_tok_s': 209.07, 'server_tok_s': 209.32, 'success_delta': 1.0}
+meas 5: {'tok': 1024, 'ttft': 0.17, 'wall_tok_s': 211.51, 'server_tok_s': 211.69, 'success_delta': 1.0}
+{
+  "server_decode": {
+    "n": 5,
+    "mean": 209.14,
+    "median": 209.45,
+    "sd": 1.98,
+    "min": 205.58,
+    "max": 211.69,
+    "trials": [
+      205.58,
+      209.32,
+      209.45,
+      209.67,
+      211.69
+    ]
+  },
+  "client_wall": {
+    "n": 5,
+    "mean": 208.97,
+    "median": 209.37,
+    "sd": 1.99,
+    "min": 205.37,
+    "max": 211.51,
+    "trials": [
+      205.37,
+      209.07,
+      209.37,
+      209.53,
+      211.51
+    ]
+  }
+}

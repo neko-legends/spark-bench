@@ -1,0 +1,47 @@
+{
+ "label": "dsv41-1221-tp4",
+ "url": "http://forge:8000",
+ "model": "deepseek-v4.1-flash",
+ "date": "2026-12-23T13:36:11-0800",
+ "rows": [
+  {
+   "target": 32768,
+   "rep": 0,
+   "prompt_tokens": 33053,
+   "cached_tokens": 0,
+   "wall_s": 2.245,
+   "server_ttft_s": null,
+   "server_prefill_s": null,
+   "prompt_tok_s_wall": 14725.8,
+   "prompt_tok_s_server": null,
+   "reply": "v",
+   "tensorfold": {}
+  },
+  {
+   "target": 131072,
+   "rep": 0,
+   "prompt_tokens": 131757,
+   "cached_tokens": 0,
+   "wall_s": 7.851,
+   "server_ttft_s": null,
+   "server_prefill_s": null,
+   "prompt_tok_s_wall": 16781.3,
+   "prompt_tok_s_server": null,
+   "reply": "n",
+   "tensorfold": {}
+  },
+  {
+   "target": 262144,
+   "rep": 0,
+   "prompt_tokens": 263110,
+   "cached_tokens": 0,
+   "wall_s": 15.677,
+   "server_ttft_s": null,
+   "server_prefill_s": null,
+   "prompt_tok_s_wall": 16783.1,
+   "prompt_tok_s_server": null,
+   "reply": "pr",
+   "tensorfold": {}
+  }
+ ]
+}

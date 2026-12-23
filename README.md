@@ -7,32 +7,38 @@
 
 <p align="center">
   <img alt="cluster: 4× DGX Spark" src="https://img.shields.io/badge/cluster-4%C3%97%20DGX%20Spark-76b900">
-  <img alt="serving: DeepSeek V4.1 Flash 1214 on spark-ds41f 1214" src="https://img.shields.io/badge/serving-DeepSeek%20V4.1%20Flash%201214%20(ressl%20uncen)%20%C2%B7%20spark--ds41f%201214-2a78d6">
-  <img alt="prefill 10,751 tok/s at 131K" src="https://img.shields.io/badge/prefill-10%2C751%20tok%2Fs%20%40131K-16a34a">
-  <img alt="decode 166.8 tok/s c1 / 423.5 c16" src="https://img.shields.io/badge/decode-166.8%20c1%20%C2%B7%20423.5%20c16%20tok%2Fs-0ea5e9">
-  <img alt="updated 2026-12-14" src="https://img.shields.io/badge/updated-2026--12--14-8a8984">
+  <img alt="serving: DeepSeek V4.1 Flash 1214 on spark-ds41f 1221" src="https://img.shields.io/badge/serving-DeepSeek%20V4.1%20Flash%201214%20(ressl%20uncen)%20%C2%B7%20spark--ds41f%201221-2a78d6">
+  <img alt="prefill 16,783 tok/s at 262K" src="https://img.shields.io/badge/prefill-16%2C783%20tok%2Fs%20%40262K%20(%2B57%25)-16a34a">
+  <img alt="decode 163.9 c1 / 209.5 lite / 441.3 c16" src="https://img.shields.io/badge/decode-163.9%20c1%20%C2%B7%20209.5%20lite%20%C2%B7%20441.3%20c16-0ea5e9">
+  <img alt="updated 2026-12-23" src="https://img.shields.io/badge/updated-2026--12--23-8a8984">
 </p>
 
 <a id="now-serving"></a>
 
-## 📌 Now serving: DeepSeek V4.1 Flash 1214 (`ressl` uncensored) · spark-ds41f 1214 (2026-12-14)
+## 📌 Now serving: DeepSeek V4.1 Flash 1214 (`ressl` uncensored) · spark-ds41f 1221 (2026-12-23)
 
-The Sparks now serve **[`ressl/DeepSeek-V4.1-Flash-1214-uncensored`](https://huggingface.co/ressl/DeepSeek-V4.1-Flash-1214-uncensored)** (`a16ae994` — surgical rank-1 ablation of 38 `attn.wo_b` matrices with `0` UE8M0 scale drift and byte-identical routed FP4 experts, Engram tables, vision encoder, and DSpark draft layers; official stock `deepseek-ai/DeepSeek-V4.1-Flash-1214 @ 8108c1f4` stays on disk for an ~85 s rollback) on **`spark-ds41f:1214`** (`vLLM 0.35`, `TileLang v0.1.16`, `NCCL v2.32.3-1`, `sparknet v0.6.0`, CUDA `13.5.79`, fingerprinted disk-Engram `#1407`, `1214` grounding-token parity, and BOS attention-sink rejection) on the exact same switched 200 GbE RoCE fabric:
+The Sparks now run **`spark-ds41f:1221`** (`sha256:a80908214b48`, commit `c95561a0f`: `vLLM 0.35` + 44 seam patches, `TileLang v0.1.16` + 21 SM120/SM121 patches, `NCCL v2.32.3-1`, **`sparknet v0.9.4` + 5 patches**, fail-closed RoCE-only DirectMesh `VLLM_DISABLE_PYNCCL=1`, CUDA `13.5.79`, **`64 GiB`/rank `SparkNVMeKVConnector` NVMe KV offload**, and co-served **`deepseek-v4.1-flash-lite`**) serving the exact same **[`ressl/DeepSeek-V4.1-Flash-1214-uncensored`](https://huggingface.co/ressl/DeepSeek-V4.1-Flash-1214-uncensored)** (`a16ae994`) weights on the switched 200 GbE RoCE fabric:
 
-- **Single-stream code decode (`bench-decode.py`, `c=1`, BST 1024 tok, temp 0, thinking off, `n=5`):** **166.81 tok/s** median (`sd 0.26`, mean `166.79`) vs `1126-looped`'s `162.21 tok/s` (**`+2.8%`**) and `1107`'s `151.56 tok/s` (**`+10.1%`**).
-- **Cold prefill ladder (`prefill-ladder.py`, wall clock, `0` cached tokens):** **10,336.6 tok/s @ 32K** (`3.20 s`, **`+15.6%`** vs `1126` — first time crossing `10K` at 32K), **10,750.9 tok/s @ 131K** (`12.26 s`, **`+6.0%`** vs `1126`, **`+22.8%`** vs `1107`), and **10,681.6 tok/s @ 262K** (`24.67 s`, **`+6.1%`** vs `1126`). Warm 30K prefix-cache hits answer in **`0.29 s` TTFT** (`103,118 tok/s` effective).
-- **Concurrency, KV & headroom:** **1,048,576-token** context, **16.5 GiB** KV pool/rank, **32 concurrent seqs**, measuring **`145.5 / 254.6 / 329.9 / 423.5 tok/s`** aggregate across **`C=1 / C=4 / C=8 / C=16`** (`1024`-tok code sweep, `77.7–82.2%` DSpark acceptance) with **`15.36–16.46 GiB` `MemAvailable`** across all 4 Sparks.
-- **Quality, vision & harness gates:** **`6/6` tool calling** (including parallel multi-tool calls), **`6/6` non-thinking fidelity** (`0` think leaks), **`DS-121499` exact vision OCR canary (`0.81 s`)**, `3/3` short-prompt BOS sink sanity, and end-to-end verified on **DeepSeek Harness `dsh-v0.3.0-rc.2`**.
-- **Head-to-head parity (`ressl` uncensored vs official stock `1214`):** **`119 / 180` exact tie** on the canonical Three.js Voxel Garage benchmark (`32 m 49 s` vs `36 m 39 s`, half the turns, new highs on car `18/30` and lower-left `19/30`), **`90.5%` MMLU-200** (stock `89.5%`), **`100%` GSM8K-30**, **`9/10` off / `10/10` (`81/81`) on** `coding-blind`, **`10/10` + `6/6` tools**, **`6/6` non-think**, exact `DS-121499` vision OCR (`0.66 s`), **`164.96 tok/s`** `c=1` BST decode (`sd 0.24`), and **`219.93 tok/s`** `C=4` (`qbench`, flat vs stock `219.38`).
-- **2-minute rollback:** `spark-ds41f:1126-looped`, `~/projects/spark-ds41f-1126`, and `Infatoshi/DeepSeek-V4.1-Flash-1017-MXFP4-uncensored` remain untouched on all 4 Sparks (`1.2–1.4 TB` free/node).
+- **Cold prefill ladder (`prefill-ladder.py`, wall clock, `0` cached tokens):** **14,725.8 tok/s @ 32K** (`2.25 s`, **`+42.5%`** vs `1214`), **16,781.3 tok/s @ 131K** (`7.85 s`, **`+56.1%`** vs `1214`, **`+91.7%`** vs `1107`), and **16,783.1 tok/s @ 262K** (`15.68 s`, **`+57.1%`** vs `1214`) — zero throughput falloff from 131K to 262K. Warm 33K prefix-cache hits answer in **`0.31 s` TTFT** (`109,301 tok/s` effective), backed by **64 GiB/rank NVMe KV offload**.
+- **Single-stream code decode (`bench-decode.py`, `c=1`, BST 1024 tok, temp 0, thinking off, `n=5`):** **`163.92 tok/s`** median on `deepseek-v4.1-flash` (`sd 0.26`, flat `-0.6%` vs `1214` `ressl`'s `164.96`) and **`209.45 tok/s`** median (peak **`211.69 tok/s`**) on the new co-served **`deepseek-v4.1-flash-lite`** endpoint (**first `200+ tok/s` single-stream on 4× DGX Spark**, `+27.0%`, zero extra RAM).
+- **Concurrency, KV & headroom:** **1,048,576-token** context, **16.5 GiB** VRAM KV + **64 GiB** NVMe KV/rank, **32 concurrent seqs**, measuring **`144.8 / 237.4 / 311.7 / 441.3 tok/s`** aggregate across **`C=1 / C=4 / C=8 / C=16`** (`1024`-tok code sweep, **`+4.2%`** new high at `C=16` with **`85.0%`** DSpark acceptance; slight `-5.5%` to `-6.7%` dip at `C=4`/`C=8` matching upstream `1221` notes) and **`708.8–733.0 tok/s`** at `C=32` (256-tok fresh harness), with **`12.31–13.23 GiB` `MemAvailable`** across all 4 Sparks.
+- **Quality & vision gates:** **`6/6` tool calling** (including parallel multi-tool calls), **`6/6` non-thinking fidelity** (`0` leaks), and exact **`DS-122199` vision OCR** (`0.33 s` non-thinking / `0.84 s` thinking).
+- **Why we stayed on `spark-ds41f` (and passed on WenFeng v1.1.0):** `tile-ai/tilelang` `v0.1.16` remains the latest upstream release, and `spark-ds41f:1221` already backports its lone SM120 fix (`#5279`) plus 6 custom SM120 FP4/mbarrier patches. After benchmarking WenFeng v1.1.0 (tuned with CUDA `13.5.79` + `MaxReadReq=4096B`) head-to-head on the same 4 Sparks, `1221`'s `16.78K` prefill, 1M context, 64 GiB NVMe KV cache, `C=16/32` scaling, and `209.5 tok/s` `-lite` endpoint made staying on `spark-ds41f` an easy call.
+- **2-minute rollback:** `spark-ds41f:1214` (`sha256:84a2c8c93735`) and `config/cluster.ressl.1214.local.json` remain untouched on all 4 Sparks (`~900 GiB–1.1 TB` free/node).
 
-Details: [the 1214 upgrade receipt](results/dsv41-1214-20261214/REPORT.md) · [the 1126-looped rollback & A/B report](results/dsv41-1126-20261208/REPORT.md) · [the 1107 archived lane](#dsv41-1107) · [the TensorFold world](#dsv41-1017) · [3D garage tests](#3d-tests) · [🎬 build timelapse video on X](https://x.com/softpoo/status/2132590827952320863)
+Details: [the 1221 upgrade receipt](results/dsv41-1221-20261223/REPORT.md) · [the 1214 rollback & Voxel Garage receipt](results/dsv41-1214-20261214/REPORT.md) · [the 1126-looped A/B report](results/dsv41-1126-20261208/REPORT.md) · [the 1107 archived lane](#dsv41-1107) · [3D garage tests](#3d-tests) · [🎬 build timelapse video on X](https://x.com/softpoo/status/2132590827952320863)
 
-![DeepSeek V4.1 Flash 1214 hits 10.75K prefill and 166.8 c1 on 4× DGX Spark](docs/images/dsv41-1214-upgrade-20261214.png)
+![spark-ds41f 1221 hits 16.78K prefill (+57%) and 209.5 c1 lite on 4× DGX Spark](docs/images/dsv41-1221-upgrade-20261223.png)
+
+<a id="dsv41-1214"></a>
+
+### Previous lane (🔁 rollback): `spark-ds41f:1214` & `ressl` 1214 Voxel Garage parity (2026-12-14 → 2026-12-23)
+
+Same **`ressl/DeepSeek-V4.1-Flash-1214-uncensored`** (`a16ae994`) checkpoint verified on `spark-ds41f:1214` (`10,751 tok/s` @131K prefill, `166.81` stock / `164.96` `ressl` `c=1` BST decode, `423.5 tok/s` `C=16`), achieving an exact **`119 / 180` tie** with stock `1214` on the canonical Three.js Voxel Garage benchmark (`32m 49s` vs `36m 39s`), `90.5%` MMLU-200, `100%` GSM8K-30, and `10/10` (`81/81`) `coding-blind`:
 
 ![DeepSeek V4.1 Flash 1214 Voxel Garage Referee Scorecard: 119/180 (6/6 sweep)](docs/images/dsv41-1214-garage-scorecard-20261214.png)
 
-| Reference image | Stock `1214` (`119 / 180` · `36m 39s`) | **`ressl` 1214 uncensored — LIVE** (`119 / 180` · `32m 49s`) |
+| Reference image | Stock `1214` (`119 / 180` · `36m 39s`) | **`ressl` 1214 uncensored — LIVE weights** (`119 / 180` · `32m 49s`) |
 | :-: | :-: | :-: |
 | <img alt="Reference voxel garage image" src="docs/images/garage-test-reference-20261016.webp" width="310"> | <img alt="Stock DeepSeek V4.1 Flash 1214 pure Three.js garage build (119/180)" src="docs/images/dsv41-1214-garage-final-20261214.png" width="310"> | <img alt="ressl DeepSeek V4.1 Flash 1214 uncensored pure Three.js garage build (119/180)" src="docs/images/dsv41-1214-ressl-garage-final-20261214.png" width="310"> |
 
@@ -44,8 +50,9 @@ One cluster, one model at a time. Click a lane for its recipe.
 
 | | Lane | Status | Best numbers |
 | :-: | --- | --- | --- |
-| ⚡ | **[DeepSeek V4.1 Flash 1214 (`ressl` uncensored) · spark-ds41f 1214 (vLLM 0.35 + TileLang)](#now-serving)** | 🟢 **live** since 2026-12-14 · [upgrade report](results/dsv41-1214-20261214/REPORT.md) | **10,751 tok/s cold prefill @131K (`+6.0%`) · 10,337 @32K** · **166.8 tok/s c1 BST (`+2.8%`)** · **423.5 tok/s c16 code sweep** · **3D voxel garage 119/180 (6/6 sweep)** · **1,048,576 ctx · 32 seqs · 16.5 GiB KV** |
-| ⚡ | **[DeepSeek V4.1 Flash 1017 · spark-ds41f 1126-looped (vLLM + TileLang)](#dsv41-1126)** | 🔁 **rollback** (live 2026-12-08 → 2026-12-14) · [A/B report](results/dsv41-1126-20261208/REPORT.md) | **10,145 tok/s cold prefill @131K** · **162.2 tok/s c1 / 175.8 c4 / 224.4 c8** · **1,048,576 context** · **32 seqs** · 16.5 GiB KV · ~97 s warm boot · optional `T=1/2/3` loop adapters |
+| ⚡ | **[DeepSeek V4.1 Flash 1214 (`ressl` uncensored) · spark-ds41f 1221 (vLLM 0.35 + TileLang+21 + DirectMesh)](#now-serving)** | 🟢 **live** since 2026-12-23 · [upgrade report](results/dsv41-1221-20261223/REPORT.md) | **16,783 tok/s cold prefill @262K (`+57.1%`) · 16,781 @131K · 14,726 @32K** · **163.9 c1 `flash` / 209.5 c1 `flash-lite`** · **441.3 tok/s c16 (`+4.2%`)** · **1M ctx · 16.5G + 64G NVMe KV · 32 seqs** |
+| ⚡ | **[DeepSeek V4.1 Flash 1214 (`ressl` uncensored) · spark-ds41f 1214 (vLLM 0.35 + TileLang)](#dsv41-1214)** | 🔁 **rollback** (live 2026-12-14 → 2026-12-23) · [upgrade report](results/dsv41-1214-20261214/REPORT.md) | **10,751 tok/s cold prefill @131K · 10,337 @32K** · **166.8 stock / 165.0 `ressl` tok/s c1 BST** · **423.5 tok/s c16 code sweep** · **3D voxel garage 119/180 (6/6 sweep)** · **1,048,576 ctx · 32 seqs · 16.5 GiB KV** |
+| ⚡ | **[DeepSeek V4.1 Flash 1017 · spark-ds41f 1126-looped (vLLM + TileLang)](#dsv41-1126)** | ⚪ archived (live 2026-12-08 → 2026-12-14) · [A/B report](results/dsv41-1126-20261208/REPORT.md) | **10,145 tok/s cold prefill @131K** · **162.2 tok/s c1 / 175.8 c4 / 224.4 c8** · **1,048,576 context** · **32 seqs** · 16.5 GiB KV · ~97 s warm boot · optional `T=1/2/3` loop adapters |
 | ⚡ | **[DeepSeek V4.1 Flash 1017 · spark-ds41f 1107 (vLLM + TileLang)](#dsv41-1107)** | ⚪ archived (live 2026-11-07 → 2026-12-08) | **8,739 tok/s cold prefill @131K, wall clock** · **153.6 tok/s median for one code stream, server decode clock** · 524,288 context · 16,384 batch budget · TP4 switched fabric |
 | 🐋 | [DeepSeek V4.1 Flash 1017 · our TensorFold 1.1.2 rebase (Zig engine)](#dsv41-1017-tf112) | ⚪ archived (last live 2026-10-22 → 2026-11-07) | **313 tok/s aggregate with 8 streams** · 212 with 4 · warm boot 166 s · 15/15 determinism hashes unchanged · same pack, **512K context** · single-stream code/prose not yet re-measured on this build |
 | 🐋 | [DeepSeek V4.1 Flash 1017 · TensorFold 1.1.0-era engine (Zig)](#dsv41-1017) | ⚪ archived | 152 code tok/s (162 for 4) · 296 tok/s aggregate with 8 streams · 67 prose · cold 200K prompt 35.7 s · 512K context (passkey at 520K) · MMLU 89.5 % · 3D 98 + 108/180 |
@@ -60,9 +67,9 @@ One cluster, one model at a time. Click a lane for its recipe.
 
 <sub>tok/s = writing speed. Rulers differ between lanes; each lane page says how its numbers were measured.</sub>
 
-**Status words are deliberate (2026-12-14).** 🟢 **live** is the one world answering requests now. 🔁 **rollback** is the
-one alternate world we can bring back cleanly — currently **`spark-ds41f:1126-looped`** on `1017-uncensored`, last
-live 2026-12-08 → 2026-12-14. Everything else is ⚪ **archived**: the record and its numbers are kept, but nothing is
+**Status words are deliberate (2026-12-23).** 🟢 **live** is the one world answering requests now (**`spark-ds41f:1221`** on `ressl` 1214). 🔁 **rollback** is the
+one alternate world we can bring back cleanly — currently **`spark-ds41f:1214`** on `ressl` 1214, last
+live 2026-12-14 → 2026-12-23. Everything else is ⚪ **archived**: the record and its numbers are kept, but nothing is
 served and it is not a rollback target. Lane pages below use the same three words, so the table and the headings agree.
 
 ## 🧠 Why this repo exists
@@ -97,7 +104,7 @@ That history is the point. When a new model comes out, the next engineer (or the
 
 <a id="dsv41-1126"></a>
 
-## ⚡ DeepSeek V4.1 Flash 1017 · spark-ds41f 1126-looped (vLLM + TileLang) · 🔁 rollback (live 2026-12-08 → 2026-12-14)
+## ⚡ DeepSeek V4.1 Flash 1017 · spark-ds41f 1126-looped (vLLM + TileLang) · ⚪ archived (live 2026-12-08 → 2026-12-14)
 
 Preserved intact on all 4 Sparks (`~/projects/spark-ds41f-1126`, `spark-ds41f:1126-looped`, `Infatoshi/DeepSeek-V4.1-Flash-1017-MXFP4-uncensored`) as our 2-minute rollback target, with optional env-var-gated recurrent-depth looping built in via [`patches/dsv41-loop/`](patches/dsv41-loop/).
 
